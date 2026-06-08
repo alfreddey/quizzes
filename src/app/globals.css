@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/*
+ * Quizzez design system — wabi-sabi.
+ * Warm washi-paper ground, soft ink, and a playful earthen accent set.
+ * Imperfect, organic, asymmetric: nothing here should feel CAD-perfect.
+ */
+@theme {
+  /* Ground + ink */
+  --color-paper: #f5efe3;
+  --color-paper-deep: #ece2d0;
+  --color-cream: #fbf8f1;
+  --color-ink: #2a2521;
+  --color-ink-soft: #6b6258;
+  --color-ink-faint: #9c9286;
+
+  /* Playful earthen accents */
+  --color-clay: #c8623b;
+  --color-clay-soft: #e7a484;
+  --color-moss: #7c8a4f;
+  --color-moss-soft: #b8c285;
+  --color-ochre: #e0a23a;
+  --color-ochre-soft: #f1cd86;
+  --color-indigo: #4c6585;
+  --color-indigo-soft: #9bb0c8;
+  --color-rose: #c67a82;
+  --color-rose-soft: #e8b3b7;
+
+  /* Typography */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Ambient micro-motion */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-drift: drift 16s ease-in-out infinite;
+  --animate-wobble: wobble 0.6s ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(18px, -12px) scale(1.04); }
+  66% { transform: translate(-12px, 10px) scale(0.98); }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: var(--color-ochre-soft);
+    color: var(--color-ink);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  /* A warm, slightly imperfect focus ring. */
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /* Hand-poured organic blob radii — deliberately asymmetric. */
+  .rounded-blob {
+    border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+  }
+  .rounded-blob-2 {
+    border-radius: 63% 37% 41% 59% / 59% 42% 58% 41%;
+  }
+  .rounded-pebble {
+    border-radius: 1.6rem 2.2rem 1.9rem 2.4rem;
+  }
+
+  /* Gradient text in the playful palette. */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-clay),
+      var(--color-ochre) 45%,
+      var(--color-moss)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle paper grain, applied as a fixed full-screen overlay. */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  }
+
+  /* Soft layered shadow that reads like paper lifting off paper. */
+  .shadow-paper {
+    box-shadow:
+      0 1px 2px rgba(42, 37, 33, 0.04),
+      0 8px 24px -12px rgba(42, 37, 33, 0.18);
+  }
+  .shadow-paper-lg {
+    box-shadow:
+      0 2px 4px rgba(42, 37, 33, 0.05),
+      0 24px 56px -24px rgba(42, 37, 33, 0.28);
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 18% 22%, var(--color-ochre-soft) 0px, transparent 45%),
+      radial-gradient(at 82% 12%, var(--color-rose-soft) 0px, transparent 42%),
+      radial-gradient(at 70% 78%, var(--color-moss-soft) 0px, transparent 48%),
+      radial-gradient(at 22% 84%, var(--color-clay-soft) 0px, transparent 44%);
+  }
+}
